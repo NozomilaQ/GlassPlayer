@@ -46,25 +46,36 @@ public partial class MainWindow : Window
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        var handle = new WindowInteropHelper(this).Handle;
-        int dark = 1, backdrop = DwmsbtTransientWindow;
-        _ = DwmSetWindowAttribute(handle, DwmwaUseImmersiveDarkMode, ref dark, sizeof(int));
-        _ = DwmSetWindowAttribute(handle, DwmwaSystemBackdropType, ref backdrop, sizeof(int));
-        _source = HwndSource.FromHwnd(handle);
-        _source?.AddHook(WndProc);
-        RegisterHotKey(handle, HotkeyIdPass, ModNoRepeat, VkF8);
-        RegisterHotKey(handle, HotkeyIdPip, ModNoRepeat, VkF9);
-        RegisterHotKey(handle, HotkeyIdClean, ModNoRepeat, VkF10);
-
+        App.Log("MainWindow_Loaded started");
         try
         {
+            var handle = new WindowInteropHelper(this).Handle;
+            App.Log($"Window handle: 0x{handle.ToInt64():X}");
+            int dark = 1, backdrop = DwmsbtTransientWindow;
+            _ = DwmSetWindowAttribute(handle, DwmwaUseImmersiveDarkMode, ref dark, sizeof(int));
+            _ = DwmSetWindowAttribute(handle, DwmwaSystemBackdropType, ref backdrop, sizeof(int));
+            _source = HwndSource.FromHwnd(handle);
+            _source?.AddHook(WndProc);
+            RegisterHotKey(handle, HotkeyIdPass, ModNoRepeat, VkF8);
+            RegisterHotKey(handle, HotkeyIdPip, ModNoRepeat, VkF9);
+            RegisterHotKey(handle, HotkeyIdClean, ModNoRepeat, VkF10);
+            App.Log("Window hooks and hotkeys initialized");
+
             await Browser.EnsureCoreWebView2Async();
+            App.Log("WebView2 initialized");
             Browser.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
             Browser.CoreWebView2.Settings.IsStatusBarEnabled = false;
             Browser.CoreWebView2.Navigate("https://www.youtube.com");
             StatusText.Text = "Ready · Web player connected";
+            App.Log("Initial navigation requested");
         }
-        catch (Exception ex) { StatusText.Text = "WebView2: " + ex.Message; }
+        catch (Exception ex)
+        {
+            App.Log("MainWindow_Loaded exception: " + ex);
+            try { StatusText.Text = "Startup error — see startup.log"; } catch { }
+            MessageBox.Show($"VEYRA: ошибка инициализации.\n\nЖурнал:\n{App.LogPath}\n\n{ex.Message}",
+                "VEYRA — ошибка запуска", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void MainWindow_Closed(object? sender, EventArgs e)
