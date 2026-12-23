@@ -16,7 +16,7 @@
                 <RowDefinition Height="32"/>
             </Grid.RowDefinitions>
 
-            <Grid x:Name="TitleBar" Grid.Row="0" Background="#180FFFFFF"
+            <Grid x:Name="TitleBar" Grid.Row="0" Background="#18FFFFFF"
                   MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -52,7 +52,7 @@
                 <Border CornerRadius="13" Background="#35FFFFFF" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="12,0">
                     <TextBox x:Name="UrlBox" Background="Transparent" BorderThickness="0" Foreground="#FFF4F7FF"
                              CaretBrush="White" VerticalContentAlignment="Center" FontSize="12"
-                             Text="https://www.youtube.com" />
+                             Text="https://www.youtube.com"/>
                 </Border>
                 <Button Grid.Column="1" Style="{StaticResource GlassButton}" Content="Open link" Click="Go_Click"/>
                 <Button Grid.Column="2" Style="{StaticResource GlassButton}" Content="＋  File" Click="OpenFile_Click"/>
