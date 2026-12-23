@@ -99,7 +99,7 @@
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center" Margin="11,0,0,0">
-                        <TextBlock Text="VEYRA" FontSize="17" FontWeight="Bold" LetterSpacing="2"/>
+                        <TextBlock Text="VEYRA" FontSize="17" FontWeight="Bold"/>
                         <TextBlock Text="MEDIA PLAYER" FontSize="9" Foreground="#FF8793AA" Margin="1,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
