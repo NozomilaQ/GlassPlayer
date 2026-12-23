@@ -39,6 +39,7 @@ public partial class MainWindow : Window
     [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr parent, EnumWindowsProc callback, IntPtr lParam);
     [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(IntPtr hwnd, uint colorKey, byte alpha, uint flags);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
+    [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int valueSize);
 
     public MainWindow()
     {
@@ -64,6 +65,18 @@ public partial class MainWindow : Window
             var handle = new WindowInteropHelper(this).Handle;
             _source = HwndSource.FromHwnd(handle);
             _source?.AddHook(WndProc);
+
+            // Windows 11 system backdrop and rounded native window corners.
+            // These attributes are optional and safely ignored on older Windows builds.
+            try
+            {
+                int darkMode = 1, backdrop = 4, rounded = 2;
+                DwmSetWindowAttribute(handle, 20, ref darkMode, sizeof(int));
+                DwmSetWindowAttribute(handle, 38, ref backdrop, sizeof(int));
+                DwmSetWindowAttribute(handle, 33, ref rounded, sizeof(int));
+            }
+            catch (Exception ex) { App.Log("DWM backdrop unavailable: " + ex.Message); }
+
             RegisterHotKey(handle, HotkeyIdPass, ModNoRepeat, VkF8);
             RegisterHotKey(handle, HotkeyIdPip, ModNoRepeat, VkF9);
             RegisterHotKey(handle, HotkeyIdClean, ModNoRepeat, VkF10);
@@ -127,7 +140,7 @@ public partial class MainWindow : Window
             }
             _originalStyles.Clear();
         }
-        PassButton.Content = _clickThrough ? "Mouse: PASS" : "Mouse: ON";
+        PassButton.Content = _clickThrough ? "⌖   Mouse: PASS" : "⌖   Mouse: ON";
         App.Log("Click-through " + (_clickThrough ? "enabled" : "disabled"));
     }
 
@@ -176,7 +189,7 @@ public partial class MainWindow : Window
     {
         Header.Visibility = _cleanView ? Visibility.Collapsed : Visibility.Visible;
         ControlPanel.Visibility = _cleanView ? Visibility.Collapsed : Visibility.Visible;
-        WindowSurface.CornerRadius = _cleanView ? new CornerRadius(0) : new CornerRadius(28);
+        WindowSurface.CornerRadius = _cleanView ? new CornerRadius(0) : new CornerRadius(32);
         WindowSurface.BorderThickness = _cleanView ? new Thickness(0) : new Thickness(1);
         Grid.SetRow(Stage, 1);
         if (_cleanView)
@@ -224,7 +237,7 @@ public partial class MainWindow : Window
             using var media = new Media(_libVlc, path, FromType.FromPath);
             _mediaPlayer.Play(media);
             _hasMedia = true;
-            PlayButton.Content = "Ⅱ  Pause";
+            PlayButton.Content = "Ⅱ";
             App.Log("Playing local file: " + path);
         }
         catch (Exception ex)
@@ -254,14 +267,14 @@ public partial class MainWindow : Window
     private void PlayPause_Click(object sender, RoutedEventArgs e)
     {
         if (_mediaPlayer is null || !_hasMedia) return;
-        if (_mediaPlayer.IsPlaying) { _mediaPlayer.Pause(); PlayButton.Content = "▶  Play"; }
-        else { _mediaPlayer.Play(); PlayButton.Content = "Ⅱ  Pause"; }
+        if (_mediaPlayer.IsPlaying) { _mediaPlayer.Pause(); PlayButton.Content = "▶"; }
+        else { _mediaPlayer.Play(); PlayButton.Content = "Ⅱ"; }
     }
 
     private void Stop_Click(object sender, RoutedEventArgs e)
     {
         _mediaPlayer?.Stop(); _hasMedia = false;
-        PlayButton.Content = "▶  Play";
+        PlayButton.Content = "Ⅱ";
         EmptyState.Visibility = Visibility.Visible;
         CurrentTimeText.Text = "00:00"; DurationText.Text = "00:00"; SeekSlider.Value = 0;
     }
@@ -295,7 +308,7 @@ public partial class MainWindow : Window
         if (!_seeking && length > 0) SeekSlider.Value = Math.Clamp(time / (double)length * 1000d, 0, 1000);
         CurrentTimeText.Text = FormatTime(time);
         DurationText.Text = FormatTime(length);
-        if (!_mediaPlayer.IsPlaying && length > 0 && time >= length - 500) PlayButton.Content = "▶  Play";
+        if (!_mediaPlayer.IsPlaying && length > 0 && time >= length - 500) PlayButton.Content = "▶";
     }
 
     private static string FormatTime(long ms)
