@@ -1,68 +1,33 @@
-# GlassPlayer
+# VEYRA
 
-**GlassPlayer — видеоплеер для Windows с режимом «картинка в картинке», который не мешает управлению в игре.**
+**A liquid-glass media window for Windows.**
 
-Смотрите видео поверх игры или других окон. Включайте пропуск мыши, чтобы окно плеера не перехватывало клики, и возвращайте управление одной горячей клавишей.
+VEYRA is a minimal desktop video companion designed to stay out of the way. Its visual language is inspired by translucent acrylic, soft light, rounded glass surfaces and distraction-free playback.
 
-> **Пользователям:** не нужно ничего собирать и устанавливать инструменты разработки. Скачивайте готовую версию в разделе **[Releases](https://github.com/NozomilaQ/GlassPlayer/releases)**. Исходный код размещён здесь для прозрачности разработки.
+## What it does
 
-## Скачать и запустить
+- Open a web video page or paste an HTTP/HTTPS link.
+- Open a local video file.
+- Switch to a compact always-on-top picture-in-picture window with **F9**.
+- Make the window ignore mouse input with **F8** — press F8 again to interact.
+- Hide every player panel and show only the video with **F10**. Press **Esc** to restore the controls.
+- Frameless custom window chrome and a translucent Windows backdrop.
 
-1. Откройте страницу **[Последние релизы GlassPlayer](https://github.com/NozomilaQ/GlassPlayer/releases/latest)**.
-2. В разделе **Assets** скачайте архив `GlassPlayer-win-x64.zip`.
-3. Распакуйте архив в удобную папку.
-4. Запустите `GlassPlayer.exe`.
+## Download
 
-Если релизов пока нет, значит первая версия ещё не опубликована. Не скачивайте исходный код (`Source code.zip`) — это не готовая программа.
+Get the latest Windows x64 build from [Releases](https://github.com/NozomilaQ/GlassPlayer/releases).
 
-## Как пользоваться
+## Keyboard shortcuts
 
-### Открыть видео
-
-- **Play URL** — вставьте адрес сайта или видео в строку и нажмите кнопку. Страница откроется во встроенном браузере.
-- **Open file** — выберите локальный видеофайл на компьютере.
-
-Совместимость зависит от сайта, формата, кодеков и ограничений источника. Не каждая ссылка на поток или защищённое видео обязательно будет работать.
-
-### Режим «картинка в картинке» (PiP)
-
-Нажмите **PiP mode** или клавишу **F9**. Окно станет компактным и будет находиться поверх других окон.
-
-Чтобы вернуться к обычному размеру, нажмите **Exit PiP** или снова **F9**.
-
-### Пропуск мыши — для игры
-
-Нажмите **Mouse pass-through: OFF** или клавишу **F8**.
-
-- **ON** — клики проходят сквозь окно GlassPlayer к окну под ним. Плеер не перехватывает мышь во время игры.
-- **OFF** — окно снова принимает клики, и им можно управлять.
-
-**Важно:** при включённом пропуске мыши нельзя нажимать кнопки самого плеера мышью. Нажмите **F8**, чтобы вернуть управление.
-
-## Горячие клавиши
-
-| Клавиша | Действие |
+| Key | Action |
 | --- | --- |
-| `F8` | Включить или выключить пропуск мыши |
-| `F9` | Включить или выключить режим PiP |
+| F8 | Toggle mouse pass-through |
+| F9 | Toggle picture-in-picture |
+| F10 | Toggle video-only view |
+| Esc | Exit video-only view |
 
-## Что уже есть в прототипе
+## Notes
 
-- Окно Windows на WPF с тёмным полупрозрачным оформлением.
-- Встроенный браузер WebView2 для открытия URL.
-- Выбор локального файла.
-- Компактный режим поверх других окон.
-- Глобальные клавиши F8 и F9.
-- Режим пропуска мыши через окно.
+VEYRA is an early prototype. Web playback depends on the website and its DRM/browser requirements. Local playback depends on codecs supported by the installed WebView2 runtime. Windows 11 provides the best backdrop appearance; on unsupported Windows versions the window falls back to its regular translucent surface.
 
-## Известные ограничения
-
-GlassPlayer пока находится на ранней стадии разработки. Это прототип, а не полноценная замена VLC или mpv. Воспроизведение локальных файлов выполняется через встроенный WebView2, поэтому набор поддерживаемых форматов и кодеков ограничен. Отдельный видеодвижок, медиатека, плейлисты и расширенные настройки ещё не реализованы.
-
-## Обновления
-
-Новые готовые версии будут появляться на странице **[Releases](https://github.com/NozomilaQ/GlassPlayer/releases)**. Для обновления скачайте архив последнего релиза и замените предыдущую папку приложения.
-
----
-
-**GlassPlayer — видео рядом, управление игрой свободно.**
+The project is distributed as a ready-to-run Windows build.
