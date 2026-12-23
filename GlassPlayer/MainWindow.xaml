@@ -1,0 +1,45 @@
+<Window x:Class="GlassPlayer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="GlassPlayer" Height="760" Width="1180"
+        MinHeight="420" MinWidth="640"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF0B0E16" Foreground="#FFF4F6FF">
+    <Border CornerRadius="18" BorderBrush="#446F7B9C" BorderThickness="1" Background="#EE111522" Padding="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" LastChildFill="True" Margin="4,2,4,12">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="PipButton" Click="PipButton_Click" Content="PiP mode"/>
+                    <Button x:Name="PassButton" Click="PassButton_Click" Content="Mouse pass-through: OFF"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="GLASSPLAYER" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="A small player that stays out of your way" FontSize="11" Foreground="#FF9BA6BD"/>
+                </StackPanel>
+            </DockPanel>
+            <DockPanel Grid.Row="1" Margin="0,0,0,10">
+                <Button DockPanel.Dock="Right" Click="OpenFile_Click" Content="Open file"/>
+                <Button DockPanel.Dock="Right" Click="Go_Click" Content="Play URL"/>
+                <TextBox x:Name="UrlBox" Height="36" VerticalContentAlignment="Center"
+                         Padding="10,4" Background="#FF202638" Foreground="White"
+                         BorderBrush="#556F7B9C" CaretBrush="White"
+                         Text="https://www.youtube.com"/>
+            </DockPanel>
+            <Border Grid.Row="2" CornerRadius="12" BorderBrush="#334D5875" BorderThickness="1" ClipToBounds="True" Background="Black">
+                <wv2:WebView2 x:Name="Browser"/>
+            </Border>
+            <DockPanel Grid.Row="3" Margin="4,10,4,0">
+                <TextBlock x:Name="StatusText" Text="Ready" Foreground="#FF9BA6BD" VerticalAlignment="Center"/>
+                <TextBlock DockPanel.Dock="Right" Text="F8 — mouse pass-through   •   F9 — PiP"
+                           Foreground="#FF78839B" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>
