@@ -2,8 +2,8 @@ name: Publish Windows release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -28,7 +28,15 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: GlassPlayer ${{ github.ref_name }}
-          generate_release_notes: true
+          tag_name: v0.1.0
+          name: GlassPlayer v0.1.0
+          target_commitish: main
+          body: |
+            Первый публичный прототип GlassPlayer для Windows x64.
+
+            Возможности: открытие URL и локальных файлов через WebView2, компактный PiP-режим, F8 для пропуска мыши и F9 для переключения PiP.
+
+            Это ранний прототип. Совместимость сайтов и видеоформатов ограничена.
           files: GlassPlayer-win-x64.zip
           fail_on_unmatched_files: true
+          make_latest: true
