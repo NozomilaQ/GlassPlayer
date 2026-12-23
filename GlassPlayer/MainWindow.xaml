@@ -32,8 +32,8 @@
                         </Canvas>
                     </Viewbox>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="VEYRA" FontSize="16" FontWeight="SemiBold" CharacterSpacing="180" Foreground="#FFF8FAFF"/>
-                        <TextBlock Text="LIQUID MEDIA" FontSize="8" CharacterSpacing="220" Foreground="#8FFFFFFF" Margin="1,2,0,0"/>
+                        <TextBlock Text="VEYRA" FontSize="16" FontWeight="SemiBold" Foreground="#FFF8FAFF"/>
+                        <TextBlock Text="LIQUID MEDIA" FontSize="8" Foreground="#8FFFFFFF" Margin="1,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
@@ -63,7 +63,7 @@
                 <Border x:Name="VideoHint" HorizontalAlignment="Left" VerticalAlignment="Bottom"
                         Margin="18" Padding="10,6" CornerRadius="10" Background="#99090D16"
                         BorderBrush="#25FFFFFF" BorderThickness="1" IsHitTestVisible="False">
-                    <TextBlock Text="F10  ·  CLEAN VIEW" FontSize="9" CharacterSpacing="100" Foreground="#CCFFFFFF"/>
+                    <TextBlock Text="F10  ·  CLEAN VIEW" FontSize="9" Foreground="#CCFFFFFF"/>
                 </Border>
             </Grid>
 
@@ -71,7 +71,7 @@
                 <TextBlock x:Name="StatusText" Text="Ready when you are" Foreground="#AFFFFFFF"
                            FontSize="10" VerticalAlignment="Center"/>
                 <TextBlock Text="F8  PASS-THROUGH     F9  PiP     F10  VIDEO ONLY"
-                           Foreground="#70FFFFFF" FontSize="9" CharacterSpacing="65"
+                           Foreground="#70FFFFFF" FontSize="9"
                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
             </Grid>
         </Grid>
