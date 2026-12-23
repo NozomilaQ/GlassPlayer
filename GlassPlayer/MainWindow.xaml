@@ -64,7 +64,7 @@
         <Border x:Name="Stage" Grid.Row="1" Margin="20,0,20,14"
                 CornerRadius="26" Background="#FF05070D"
                 BorderBrush="#FF292E40" BorderThickness="1"
-                Clip="True">
+                >
             <Grid>
                 <Grid x:Name="EmptyState" HorizontalAlignment="Center"
                       VerticalAlignment="Center" RowSpacing="12">
