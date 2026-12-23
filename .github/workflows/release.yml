@@ -14,18 +14,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup .NET
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
-      - name: Restore
+          dotnet-version: 10.0.x
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Build native C++ module
+        run: msbuild Native\VeyraNative.vcxproj /m /p:Configuration=Release /p:Platform=x64
+      - name: Restore WinUI 3 app
         run: dotnet restore GlassPlayer/GlassPlayer.csproj
-      - name: Publish
-        run: dotnet publish GlassPlayer/GlassPlayer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
-      - name: Upload test build
+      - name: Publish WinUI 3 app
+        run: dotnet publish GlassPlayer/GlassPlayer.csproj -c Release -r win-x64 --self-contained true -p:WindowsAppSDKSelfContained=true -p:PublishSingleFile=false -o publish
+      - name: Include native module
+        run: Copy-Item Native\x64\Release\VeyraNative.dll publish\VeyraNative.dll
+        shell: pwsh
+      - name: Upload single test package
         uses: actions/upload-artifact@v4
         with:
-          name: VEYRA-Тест-4-win-x64
+          name: VEYRA-Тест-5-win-x64
           path: publish/
           retention-days: 7
           if-no-files-found: error
