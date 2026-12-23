@@ -1,33 +1,43 @@
 # VEYRA
 
-**A liquid-glass media window for Windows.**
+**VEYRA — минималистичный видеоплеер для Windows с полупрозрачным интерфейсом в стиле Liquid Glass.**
 
-VEYRA is a minimal desktop video companion designed to stay out of the way. Its visual language is inspired by translucent acrylic, soft light, rounded glass surfaces and distraction-free playback.
+Проект задуман как компактное окно для просмотра видео и веб-страниц, которое можно оставить поверх игры или других программ.
 
-## What it does
+## Возможности
 
-- Open a web video page or paste an HTTP/HTTPS link.
-- Open a local video file.
-- Switch to a compact always-on-top picture-in-picture window with **F9**.
-- Make the window ignore mouse input with **F8** — press F8 again to interact.
-- Hide every player panel and show only the video with **F10**. Press **Esc** to restore the controls.
-- Frameless custom window chrome and a translucent Windows backdrop.
+- Открытие видеостраниц и ссылок по HTTP/HTTPS.
+- Открытие локальных видеофайлов.
+- Компактный режим «картинка в картинке» поверх остальных окон.
+- Режим пропуска мыши: окно не перехватывает клики, пока пользователь играет.
+- Упрощённый режим просмотра без панелей приложения.
+- Безрамочное окно с собственными кнопками управления и полупрозрачным оформлением.
 
-## Download
+## Горячие клавиши
 
-Get the latest Windows x64 build from [Releases](https://github.com/NozomilaQ/GlassPlayer/releases).
-
-## Keyboard shortcuts
-
-| Key | Action |
+| Клавиша | Действие |
 | --- | --- |
-| F8 | Toggle mouse pass-through |
-| F9 | Toggle picture-in-picture |
-| F10 | Toggle video-only view |
-| Esc | Exit video-only view |
+| F8 | Включить или выключить пропуск мыши |
+| F9 | Переключить режим «картинка в картинке» |
+| F10 | Скрыть или показать панели приложения |
+| Esc | Вернуть панели приложения |
 
-## Notes
+## Сборка для проверки
 
-VEYRA is an early prototype. Web playback depends on the website and its DRM/browser requirements. Local playback depends on codecs supported by the installed WebView2 runtime. Windows 11 provides the best backdrop appearance; on unsupported Windows versions the window falls back to its regular translucent surface.
+Тестовая сборка Windows x64 создаётся автоматически после изменений в основной ветке. Её можно скачать во вкладке **Actions**: откройте последний успешный запуск и скачайте файл из раздела **Artifacts**.
 
-The project is distributed as a ready-to-run Windows build.
+Публикация новых версий в **Releases** отключена до завершения тестирования.
+
+## Важные замечания
+
+- Для веб-воспроизведения используется Microsoft Edge WebView2 Runtime.
+- Доступность видео на сайтах зависит от самого сайта, поддержки кодеков и ограничений DRM.
+- Воспроизведение локальных файлов зависит от возможностей встроенного браузерного движка.
+- Проект находится на стадии прототипа. Сборка может запускаться не на всех системах без дополнительной проверки.
+
+## Технологии
+
+- C#
+- .NET 8
+- WPF
+- Microsoft WebView2
